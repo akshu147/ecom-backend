@@ -1,0 +1,13 @@
+const express = require("express")
+const { userragister, userlogin, serachprodut, userquery, getuserquery, sendotp, fetchtoken, regerateaccestoken, signupwithgoogle } = require("../../controllers/controllers")
+const userroutes = express.Router()
+userroutes.post("/get-otp", sendotp)
+userroutes.post("/sign-up", userragister)
+userroutes.post("/login", userlogin)
+userroutes.get("/search", serachprodut)
+userroutes.post("/user-query", userquery)
+userroutes.get("/get-user-query", getuserquery)
+userroutes.get("/fetch-token-data", fetchtoken)
+userroutes.get("/refresh-token", regerateaccestoken)
+userroutes.post("/auth/google", signupwithgoogle)
+module.exports = {userroutes}

@@ -1,0 +1,15 @@
+const express = require("express")
+const { userroutes } = require("./routes/user/userroutes")
+const { productroutes } = require("./routes/addproduct/addproduct")
+const { testop } = require("./controllers/test/test")
+const { addtocart } = require("./controllers/controllers")
+const { cartroutes } = require("./routes/addtocart/addtocart")
+const { paymentroutes } = require("./routes/payment/payment")
+const allroutes = express.Router()
+allroutes.use("/user", userroutes)
+allroutes.use("/product", productroutes)
+allroutes.use("/cart", cartroutes)
+allroutes.get("/check", testop)
+allroutes.use("/payment", paymentroutes)
+
+module.exports = allroutes
